@@ -4,9 +4,15 @@
 @font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 :root { --ink: #111; --ink2: #555; --bg: #f6f5f1; --panel: #fff; --line: #d8d6cf; --accent: #2f6fb3; --moss: #2f7a4a; --warn: #8c6210; --red: #b3263e; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body { margin: 0; font-family: "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
 a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: absolute; top: 0; left: 1rem; z-index: 6; padding: 12px; background: var(--panel); transform: translateY(-120%); }
+.skip-link:focus { transform: translateY(4px); }
 h1, h2, h3 { font-family: "Montserrat", "IBM Plex Sans", sans-serif; letter-spacing: -.01em; }
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 24px; padding: 14px 6vw; background: rgba(246, 245, 241, .94); border-bottom: 1px solid var(--line); }
 .brand { font-family: "Montserrat"; font-size: 24px; font-weight: 600; color: var(--ink); text-decoration: none; }
@@ -51,7 +57,7 @@ h2 { font-size: clamp(28px, 3vw, 40px); margin: 0 0 18px; }
 .tablewrap { overflow-x: auto; }
 table.cmp { border-collapse: collapse; width: 100%; background: var(--panel); font-size: 14px; }
 table.cmp th, table.cmp td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
-table.cmp th { background: #eceae3; font-weight: 600; }
+table.cmp th[scope="col"] { background: #eceae3; font-weight: 600; }
 table.cmp td.y { color: var(--moss); font-weight: 700; }
 .logos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
 .logos div { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
@@ -63,4 +69,10 @@ table.cmp td.y { color: var(--moss); font-weight: 700; }
 .plan.hi { border: 2px solid var(--ink); }
 footer { padding: 36px 6vw 48px; border-top: 1px solid var(--line); }
 @media (max-width: 1200px) { .hero-wrap { grid-template-columns: minmax(0, 1fr); } .proof, .proof.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 800px) { .grid4, .grid3, .steps, .proof, .proof.three, .logos { grid-template-columns: minmax(0, 1fr); } .top nav { display: none; } }
+@media (max-width: 800px) { .grid4, .grid3, .steps, .proof, .proof.three, .logos { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) {
+  .top { position: static; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 4vw; }
+  .top nav { flex: 1 0 100%; flex-wrap: wrap; gap: 0 16px; }
+  .top nav a { padding: 6px 0; }
+  html { scroll-padding-top: 0; }
+}

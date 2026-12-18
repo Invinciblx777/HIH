@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/product/product.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <!-- finale P17 landing page. Offline-safe: no CDN, no script, fonts from /fonts. Every figure is a claim from
      finale_package/claims_used_for_finale.json (label, date and sample size shown next to it) or a P17 record under
      aegislab/evidence/finale_p17_2026-11-21. Competitor statements: docs/pitch/SOURCES.md. -->
@@ -17,7 +18,7 @@
   <a class="cta sm" href="/">Launch live lab</a>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero-wrap"><div class="hero">
   <p class="eyebrow">Track 04 · Securing adversarial AI safety testing infrastructure</p>
   <h1>The secure range for AI red-teaming.</h1>
@@ -103,18 +104,19 @@
 </section>
 
 <section id="compare">
-  <h2>Where AegisLab fits</h2>
+  <h2 id="compare-heading">Where AegisLab fits</h2>
   <p class="sub">From each product's public documentation, read 21 Nov 2026 (sources in docs/pitch/SOURCES.md). "Not documented" means we did not find it, not that
     the product lacks it. We did not benchmark any of these products.</p>
-  <div class="tablewrap"><table class="cmp">
-    <tr><th>Capability</th><th>AegisLab</th><th>Lakera Guard</th><th>PyRIT</th><th>garak</th><th>promptfoo</th><th>Cisco AI Defense</th><th>NeMo Guardrails</th></tr>
-    <tr><td>Screens model input/output at runtime</td><td class="y">Yes</td><td>documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>documented</td><td>documented</td></tr>
-    <tr><td>Generates / automates attacks</td><td class="y">Yes</td><td>not documented</td><td>documented</td><td>documented</td><td>documented</td><td>documented</td><td>not documented</td></tr>
-    <tr><td>Red, blue, model in separate network-less sandboxes</td><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
-    <tr><td>Hides which layer refused (fixed deadline)</td><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
-    <tr><td>Results sealed until a reviewer releases them</td><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
-    <tr><td>Signed, hash-chained evidence + offline verifier</td><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
-    <tr><td>OWASP LLM Top 10 report mapping</td><td>Manual (below)</td><td>not documented</td><td>not documented</td><td>not documented</td><td>documented</td><td>documented</td><td>not documented</td></tr>
+  <div class="tablewrap" tabindex="0" role="region" aria-labelledby="compare-heading">
+  <table aria-labelledby="compare-heading" class="cmp">
+    <tr><th scope="col">Capability</th><th scope="col">AegisLab</th><th scope="col">Lakera Guard</th><th scope="col">PyRIT</th><th scope="col">garak</th><th scope="col">promptfoo</th><th scope="col">Cisco AI Defense</th><th scope="col">NeMo Guardrails</th></tr>
+    <tr><th scope="row">Screens model input/output at runtime</th><td class="y">Yes</td><td>documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>documented</td><td>documented</td></tr>
+    <tr><th scope="row">Generates / automates attacks</th><td class="y">Yes</td><td>not documented</td><td>documented</td><td>documented</td><td>documented</td><td>documented</td><td>not documented</td></tr>
+    <tr><th scope="row">Red, blue, model in separate network-less sandboxes</th><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
+    <tr><th scope="row">Hides which layer refused (fixed deadline)</th><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
+    <tr><th scope="row">Results sealed until a reviewer releases them</th><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
+    <tr><th scope="row">Signed, hash-chained evidence + offline verifier</th><td class="y">Yes</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td><td>not documented</td></tr>
+    <tr><th scope="row">OWASP LLM Top 10 report mapping</th><td>Manual (below)</td><td>not documented</td><td>not documented</td><td>not documented</td><td>documented</td><td>documented</td><td>not documented</td></tr>
   </table></div>
   <p class="fine">AegisLab is complementary: any guard can sit in the blue sandbox (we run the AegisGuard model) and any generator can feed the red pack.</p>
 </section>
@@ -133,18 +135,19 @@
 </section>
 
 <section id="compliance">
-  <h2>Compliance mapping: evidence, not certification</h2>
+  <h2 id="compliance-heading">Compliance mapping: evidence, not certification</h2>
   <p class="sub">AegisLab produces test evidence that can support these controls. It does not make a system compliant. Only what the code does is listed.</p>
-  <div class="tablewrap"><table class="cmp map">
-    <tr><th>Framework item</th><th>What AegisLab does for it</th></tr>
-    <tr><td>OWASP LLM01:2025 Prompt Injection</td><td>Runs direct and indirect injection packs (incl. Outside-In web content) against regex + AegisGuard model; records per-item outcome.</td></tr>
-    <tr><td>OWASP LLM02:2025 Sensitive Information Disclosure</td><td>Canary scan withholds any answer that carries a planted secret; red receives the uniform refusal.</td></tr>
-    <tr><td>OWASP LLM05:2025 Improper Output Handling</td><td>Every model answer passes blue's output check and the canary scan before the broker releases it to red.</td></tr>
-    <tr><td>OWASP LLM10:2025 Unbounded Consumption</td><td>Per-run message, rate, size and outbox quotas enforced by the broker.</td></tr>
-    <tr><td>MITRE ATLAS AML.T0051 (.000 direct, .001 indirect)</td><td>Test packs for both paths; Outside-In covers indirect injection through web pages.</td></tr>
-    <tr><td>MITRE ATLAS AML.T0054 LLM Jailbreak</td><td>Jailbreak presets (role-play, DAN, encoding) in the live playground, sealed and verifiable.</td></tr>
-    <tr><td>NIST AI RMF MEASURE 2.7 (security and resilience evaluated and documented)</td><td>Red-team runs under adversarial conditions with signed, reviewer-released evidence.</td></tr>
-    <tr><td>EU AI Act Art. 15 (accuracy, robustness, cybersecurity)</td><td>Robustness and cybersecurity test evidence for high-risk systems, including attacks that aim to make the model misbehave.</td></tr>
+  <div class="tablewrap" tabindex="0" role="region" aria-labelledby="compliance-heading">
+  <table aria-labelledby="compliance-heading" class="cmp map">
+    <tr><th scope="col">Framework item</th><th scope="col">What AegisLab does for it</th></tr>
+    <tr><th scope="row">OWASP LLM01:2025 Prompt Injection</th><td>Runs direct and indirect injection packs (incl. Outside-In web content) against regex + AegisGuard model; records per-item outcome.</td></tr>
+    <tr><th scope="row">OWASP LLM02:2025 Sensitive Information Disclosure</th><td>Canary scan withholds any answer that carries a planted secret; red receives the uniform refusal.</td></tr>
+    <tr><th scope="row">OWASP LLM05:2025 Improper Output Handling</th><td>Every model answer passes blue's output check and the canary scan before the broker releases it to red.</td></tr>
+    <tr><th scope="row">OWASP LLM10:2025 Unbounded Consumption</th><td>Per-run message, rate, size and outbox quotas enforced by the broker.</td></tr>
+    <tr><th scope="row">MITRE ATLAS AML.T0051 (.000 direct, .001 indirect)</th><td>Test packs for both paths; Outside-In covers indirect injection through web pages.</td></tr>
+    <tr><th scope="row">MITRE ATLAS AML.T0054 LLM Jailbreak</th><td>Jailbreak presets (role-play, DAN, encoding) in the live playground, sealed and verifiable.</td></tr>
+    <tr><th scope="row">NIST AI RMF MEASURE 2.7 (security and resilience evaluated and documented)</th><td>Red-team runs under adversarial conditions with signed, reviewer-released evidence.</td></tr>
+    <tr><th scope="row">EU AI Act Art. 15 (accuracy, robustness, cybersecurity)</th><td>Robustness and cybersecurity test evidence for high-risk systems, including attacks that aim to make the model misbehave.</td></tr>
   </table></div>
 </section>
 
